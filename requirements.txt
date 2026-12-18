@@ -1,0 +1,9 @@
+apify>=4.4,<5
+httpx>=0.28,<1
+selectolax>=1.0,<2
+protego>=0.4
+pypdfium2>=5.15,<6
+python-docx>=1.2,<2
+python-pptx>=1.0,<2
+openpyxl>=3.1,<4
+Pillow>=11,<14

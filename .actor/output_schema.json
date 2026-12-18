@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of Document to Text",
+    "description": "One row per document in the run's default dataset: its text, Markdown and details, or a free row saying why a link gave no text.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "One row per document.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

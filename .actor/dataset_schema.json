@@ -1,0 +1,292 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "input": {
+                "type": "string",
+                "description": "The link exactly as you entered it."
+            },
+            "status": {
+                "type": "string",
+                "description": "read: the document's text is in this row (the only paid row). Free rows otherwise: no-text (the document holds no readable text), unsupported-format, too-large, password-protected, damaged-file, robots-disallowed, blocked, not-found, http-error, unreachable, not-a-web-address or error. The note says why."
+            },
+            "url": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The address finally read, after redirects."
+            },
+            "fileName": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The file name the server gave, or the last part of the address."
+            },
+            "format": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "pdf, docx, pptx, xlsx, csv, html, epub, txt or image."
+            },
+            "contentType": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The file type the server declared."
+            },
+            "fileSizeBytes": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "Size of the downloaded file."
+            },
+            "title": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Title from the document's own properties (or the web page's title)."
+            },
+            "author": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Author from the document's own properties, when it has one."
+            },
+            "subject": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Subject from the document's own properties, when it has one."
+            },
+            "createdAt": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "When the document says it was created (ISO 8601, as written in the file)."
+            },
+            "modifiedAt": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "When the document says it was last changed."
+            },
+            "pageCount": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "Pages (PDF, TIFF), slides (PowerPoint), sheets (Excel) or chapters (EPUB) in the file. Empty for formats without pages."
+            },
+            "pagesRead": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "How many of them were read (your page limit can stop earlier)."
+            },
+            "ocrPages": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "Pages or images whose text came from OCR. Each is charged as an OCR page."
+            },
+            "ocrConfidence": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Tesseract's mean confidence for the OCR'd words, 0 to 100. Below about 60 the text is likely to have errors."
+            },
+            "wordCount": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "Words in the text."
+            },
+            "characterCount": {
+                "type": [
+                    "integer",
+                    "null"
+                ],
+                "description": "Characters in the text."
+            },
+            "text": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The whole text as plain text: paragraphs apart by a blank line, table cells by tabs."
+            },
+            "markdown": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The same text as Markdown: headings, lists and tables kept. Ready for AI and RAG pipelines."
+            },
+            "pages": {
+                "type": "array",
+                "description": "The text page by page (slide by slide, sheet by sheet), when 'Text page by page' is on: page number, text, and whether it came from OCR.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "page": {
+                            "type": "integer"
+                        },
+                        "text": {
+                            "type": "string"
+                        },
+                        "ocr": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            },
+            "truncated": {
+                "type": "boolean",
+                "description": "True when the text was cut short to fit Apify's limit of about 9 MB per row."
+            },
+            "documentKey": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "A stable id for the link; the same link has the same key in every run."
+            },
+            "note": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Why a document could not be read, which pages were OCR'd, or anything else worth knowing."
+            }
+        },
+        "required": [
+            "input",
+            "status",
+            "url",
+            "fileName",
+            "format",
+            "contentType",
+            "fileSizeBytes",
+            "title",
+            "author",
+            "subject",
+            "createdAt",
+            "modifiedAt",
+            "pageCount",
+            "pagesRead",
+            "ocrPages",
+            "ocrConfidence",
+            "wordCount",
+            "characterCount",
+            "text",
+            "markdown",
+            "pages",
+            "truncated",
+            "documentKey",
+            "note"
+        ]
+    },
+    "views": {
+        "documents": {
+            "title": "Documents",
+            "description": "One row per document: its text as Markdown, and what it is.",
+            "transformation": {
+                "fields": [
+                    "fileName",
+                    "format",
+                    "title",
+                    "pageCount",
+                    "ocrPages",
+                    "wordCount",
+                    "markdown"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "fileName": {
+                        "label": "File",
+                        "format": "text"
+                    },
+                    "format": {
+                        "label": "Format",
+                        "format": "text"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "pageCount": {
+                        "label": "Pages",
+                        "format": "number"
+                    },
+                    "ocrPages": {
+                        "label": "OCR pages",
+                        "format": "number"
+                    },
+                    "wordCount": {
+                        "label": "Words",
+                        "format": "number"
+                    },
+                    "markdown": {
+                        "label": "Markdown",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "problems": {
+            "title": "Links not read",
+            "description": "The free rows: links that gave no text, and why.",
+            "transformation": {
+                "fields": [
+                    "input",
+                    "status",
+                    "format",
+                    "url",
+                    "note"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "input": {
+                        "label": "Link",
+                        "format": "text"
+                    },
+                    "status": {
+                        "label": "Result",
+                        "format": "text"
+                    },
+                    "format": {
+                        "label": "Format",
+                        "format": "text"
+                    },
+                    "url": {
+                        "label": "Address read",
+                        "format": "link"
+                    },
+                    "note": {
+                        "label": "Note",
+                        "format": "text"
+                    }
+                }
+            }
+        }
+    }
+}

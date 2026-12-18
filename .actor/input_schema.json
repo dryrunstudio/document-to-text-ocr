@@ -1,0 +1,183 @@
+{
+    "title": "Document to Text input",
+    "description": "Paste links to documents. Everything else has sensible defaults.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "documents": {
+            "title": "Documents",
+            "type": "array",
+            "editor": "stringList",
+            "description": "One link per line: PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), CSV, text, EPUB, web pages, and images (PNG, JPEG, TIFF, WebP, GIF, BMP). Dropbox share links work as they are. Repeats are read once.",
+            "prefill": [
+                "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "ocrMode": {
+            "title": "OCR (reading text from scans and images)",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "auto",
+                "always",
+                "off"
+            ],
+            "enumTitles": [
+                "Auto: pages with no text layer, and images",
+                "Always: every page, even with a text layer",
+                "Off: never (images then give no text)"
+            ],
+            "default": "auto",
+            "description": "Auto reads the text layer where a PDF has one (exact and fast) and uses OCR only on pages that have none, such as scans. Each page read with OCR is charged as an OCR page."
+        },
+        "ocrLanguages": {
+            "title": "OCR languages",
+            "type": "array",
+            "editor": "select",
+            "description": "The languages printed in your scans and images. Pick one to three; more languages make OCR slower.",
+            "default": [
+                "eng"
+            ],
+            "items": {
+                "type": "string",
+                "enum": [
+                    "eng",
+                    "deu",
+                    "fra",
+                    "spa",
+                    "ita",
+                    "por",
+                    "nld",
+                    "pol",
+                    "ces",
+                    "slk",
+                    "hun",
+                    "ron",
+                    "swe",
+                    "dan",
+                    "nor",
+                    "fin",
+                    "est",
+                    "lav",
+                    "lit",
+                    "slv",
+                    "hrv",
+                    "srp",
+                    "bul",
+                    "ell",
+                    "tur",
+                    "rus",
+                    "ukr",
+                    "ara",
+                    "heb",
+                    "hin",
+                    "ind",
+                    "msa",
+                    "vie",
+                    "tha",
+                    "chi_sim",
+                    "chi_tra",
+                    "jpn",
+                    "kor"
+                ],
+                "enumTitles": [
+                    "English",
+                    "German",
+                    "French",
+                    "Spanish",
+                    "Italian",
+                    "Portuguese",
+                    "Dutch",
+                    "Polish",
+                    "Czech",
+                    "Slovak",
+                    "Hungarian",
+                    "Romanian",
+                    "Swedish",
+                    "Danish",
+                    "Norwegian",
+                    "Finnish",
+                    "Estonian",
+                    "Latvian",
+                    "Lithuanian",
+                    "Slovenian",
+                    "Croatian",
+                    "Serbian",
+                    "Bulgarian",
+                    "Greek",
+                    "Turkish",
+                    "Russian",
+                    "Ukrainian",
+                    "Arabic",
+                    "Hebrew",
+                    "Hindi",
+                    "Indonesian",
+                    "Malay",
+                    "Vietnamese",
+                    "Thai",
+                    "Chinese (simplified)",
+                    "Chinese (traditional)",
+                    "Japanese",
+                    "Korean"
+                ]
+            }
+        },
+        "includeText": {
+            "title": "Plain text",
+            "type": "boolean",
+            "default": true,
+            "description": "Add the whole text as plain text."
+        },
+        "includeMarkdown": {
+            "title": "Markdown",
+            "type": "boolean",
+            "default": true,
+            "description": "Add the text as Markdown, with headings, lists and tables kept."
+        },
+        "includePages": {
+            "title": "Text page by page",
+            "type": "boolean",
+            "default": false,
+            "description": "Also add the text of each page, slide or sheet separately, with its number. Handy for quoting page numbers."
+        },
+        "maxPagesPerDocument": {
+            "title": "Pages per document, at most",
+            "type": "integer",
+            "unit": "pages",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 500,
+            "description": "The first pages, slides, sheets or chapters are read; the rest are skipped. Caps the time and cost of a very long scan."
+        },
+        "maxFileSizeMb": {
+            "title": "File size, at most",
+            "type": "integer",
+            "unit": "MB",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50,
+            "description": "Larger files are not downloaded and get a free row."
+        },
+        "respectRobotsTxt": {
+            "title": "Follow robots.txt",
+            "type": "boolean",
+            "default": true,
+            "sectionCaption": "Advanced",
+            "description": "Skip links whose website asks automated visitors, in its robots.txt, to stay out. Recommended."
+        },
+        "maxConcurrency": {
+            "title": "Downloads at the same time",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 4,
+            "description": "Files from one website are fetched one at a time, with a polite pause."
+        }
+    },
+    "required": [
+        "documents"
+    ]
+}

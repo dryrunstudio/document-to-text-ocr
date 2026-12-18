@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "document-to-text-ocr",
+    "title": "Document to Text: PDF, Word, Images (OCR)",
+    "description": "Give it links to PDF, Word, PowerPoint, Excel, EPUB, web pages or images. It returns each document's text as plain text and Markdown, with headings, lists and tables kept, and reads scans and images with OCR in 38 languages. Links it cannot read are free, with the reason.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 8192,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}
